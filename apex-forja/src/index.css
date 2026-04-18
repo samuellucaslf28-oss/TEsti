@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Bebas+Neue&family=Raleway:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-gold: #D4A843;
+  --color-gold-light: #F0D78C;
+  --color-gold-dark: #A8832E;
+  --color-bg-deep: #0A0A0A;
+  --color-bg-card: #141414;
+
+  --font-cinzel: 'Cinzel', serif;
+  --font-bebas: 'Bebas Neue', sans-serif;
+  --font-raleway: 'Raleway', sans-serif;
+
+  --shadow-gold: 0 0 30px rgba(212, 168, 67, 0.35);
+  --shadow-gold-sm: 0 0 12px rgba(212, 168, 67, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0A0A0A;
+  color: white;
+  font-family: 'Raleway', sans-serif;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+#root {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #D4A843, #F0D78C, #D4A843);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gold-border-glow {
+  border: 1px solid rgba(212, 168, 67, 0.25);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.gold-border-glow:hover {
+  box-shadow: 0 0 30px rgba(212, 168, 67, 0.25);
+  border-color: rgba(212, 168, 67, 0.5);
+}
